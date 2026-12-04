@@ -12,8 +12,9 @@ class BaseClient:
         region: str = "us-east-2",
         port: int = 5671,
     ) -> None:
-        self.ssl_context = ssl.SSLContext(ssl.PROTOCOL_TLSv1_2)
-        self.ssl_context.set_ciphers("ECDHE+AESGCM:!ECDSA")
+        # The runtime's defaults: newest protocol version both sides support,
+        # and the broker's certificate and hostname are verified.
+        self.ssl_context = ssl.create_default_context()
 
         self.url = f"amqps://{username}:{password}@{broker_id}.mq.{region}.amazonaws.com:{port}"
         self.connection = None
