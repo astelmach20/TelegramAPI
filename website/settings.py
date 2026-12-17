@@ -1,8 +1,8 @@
-import json
 import logging
 import os
 
 import boto3
+import jiter
 from aws_secretsmanager_caching import SecretCache, SecretCacheConfig
 from dotenv import load_dotenv
 from pydantic import BaseSettings
@@ -35,7 +35,9 @@ client = session.client(service_name="secretsmanager", region_name=region_name)
 # Configure secret cache
 cache_config = SecretCacheConfig()
 cache = SecretCache(config=cache_config, client=client)
-secrets: dict = json.loads(cache.get_secret_string(os.getenv("SECRET_NAME")))
+secrets: dict = jiter.from_json(
+    cache.get_secret_string(os.getenv("SECRET_NAME")).encode("utf-8")
+)
 
 
 def get_secret(secret_name: str):

@@ -1,7 +1,8 @@
 import asyncio
-import json
 import logging
 import uuid
+
+import jiter
 from aio_pika import Message
 from aio_pika.abc import (
     AbstractChannel,
@@ -70,7 +71,7 @@ class Client(BaseClient):
         logging.info(f"Client publishing message {body} to server")
         await self.exchange.publish(
             Message(
-                body=json.dumps(body).encode(),
+                body=jiter.to_json(body),
                 content_type="application/json",
                 correlation_id=correlation_id,
                 reply_to=self.callback_queue.name,
@@ -87,7 +88,7 @@ class Client(BaseClient):
             return {"success": False, "error": "timeout"}
             
         logging.info(f"Client received response {res} from server")
-        return json.loads(res.decode())
+        return jiter.from_json(res)
 
     async def close(self):
         logging.info("Client closing connection to rabbitmq")

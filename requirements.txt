@@ -67,6 +67,8 @@ itsdangerous==2.1.2
     # via quart
 jinja2==3.1.2
     # via quart
+jiter==0.20.1
+    # via -r requirements.in
 jmespath==1.0.1
     # via
     #   boto3
