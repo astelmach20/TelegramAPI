@@ -16,3 +16,4 @@ requests
 pytest
 pydantic
 python-dotenv
+jiter==0.20.1

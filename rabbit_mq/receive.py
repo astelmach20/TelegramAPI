@@ -1,6 +1,6 @@
-import json
 import logging
 
+import jiter
 from aio_pika import Message
 from aio_pika.abc import AbstractIncomingMessage
 from rabbit_mq.functions import functions
@@ -40,7 +40,7 @@ class Server(BaseClient):
                     async with message.process():
                         assert message.reply_to is not None
 
-                        body = json.loads(message.body.decode())
+                        body = jiter.from_json(message.body)
 
                         logging.info(f"Server received message {body}")
 
@@ -52,7 +52,7 @@ class Server(BaseClient):
 
                         await self.exchange.publish(
                             Message(
-                                body=json.dumps(response).encode(),
+                                body=jiter.to_json(response),
                                 correlation_id=message.correlation_id,
                             ),
                             routing_key=message.reply_to,
